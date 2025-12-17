@@ -1,0 +1,26 @@
+services:
+  webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: webui
+    ports:
+      - 7000:8080/tcp
+    volumes:
+      - ~/documents/projects/volumes/open-webui:/app/backend/data
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama
+    container_name: ollama
+    expose:
+      - 11434/tcp
+    ports:
+      - 11434:11434/tcp
+    healthcheck:
+      test: ollama --version || exit 1
+    volumes:
+      - ~/documents/projects/volumes/ollama:/root/.ollama
+    restart: unless-stopped
